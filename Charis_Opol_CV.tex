@@ -11,6 +11,7 @@
 
 % ---------- colours ----------
 \definecolor{accent}{HTML}{000000}   % plain black
+\definecolor{linkblue}{HTML}{1F4E9C} % clickable links
 
 % ---------- page ----------
 \pagestyle{plain}
@@ -21,7 +22,7 @@
 \urlstyle{same}
 
 % ---------- section headings: plain bold, no rule ----------
-\titleformat{\section}{\large\bfseries\raggedright}{}{0em}{}
+\titleformat{\section}{\fontsize{14}{17}\selectfont\bfseries\raggedright}{}{0em}{}
 \titlespacing*{\section}{0pt}{11pt}{4pt}
 
 % ---------- entries ----------
@@ -38,7 +39,7 @@
 \newcommand{\skill}[2]{\item \textbf{#1:} #2}
 \newcommand{\gap}{\vspace{6pt}}
 \newcommand{\sgap}{\vspace{5pt}}
-\newcommand{\link}[2]{\href{#1}{\color{accent}#2}}
+\newcommand{\link}[2]{\href{#1}{\color{linkblue}#2}}
 
 \setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt,label=\textbullet}
 
@@ -49,7 +50,8 @@
   {\fontsize{24}{28}\selectfont\scshape Charis Opol}\\[5pt]
   {\color{accent}Safe, Accountable \& Responsible AI \textperiodcentered{} Computer Vision \textperiodcentered{} Finance}\\[3pt]
   Mukono, Uganda $|$ \link{mailto:charisopol@gmail.com}{charisopol@gmail.com}\\
-  LinkedIn: \link{https://www.linkedin.com/in/charis-opol-a825382a4/}{linkedin.com/in/charis-opol-a825382a4} $|$ GitHub: \link{https://github.com/Charis-Opol}{github.com/Charis-Opol}
+  LinkedIn: \link{https://www.linkedin.com/in/charis-opol-a825382a4/}{linkedin.com/in/charis-opol-a825382a4} $|$ GitHub: \link{https://github.com/Charis-Opol}{github.com/Charis-Opol}\\
+  Portfolio: \link{https://charis-opol.github.io/Portfolio/}{charis-opol.github.io/Portfolio}
 \end{center}
 \vspace{-6pt}
 

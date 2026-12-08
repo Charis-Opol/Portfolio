@@ -66,6 +66,15 @@ p{margin:0 0 .9em}
 .nav a.item span{color:var(--acc)}
 .nav a.item:hover,.nav a.item[aria-current="true"]{color:var(--bg);background:var(--acc)}
 .nav a.item:hover span,.nav a.item[aria-current="true"] span{color:var(--bg)}
+.audio-btn{font:400 .74rem var(--mono);letter-spacing:.08em;color:var(--muted);background:none;border:1px solid #2a3d31;padding:.4rem .55rem;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:.45rem}
+.audio-btn:hover{color:var(--bone);border-color:var(--acc)}
+.audio-btn[aria-pressed="true"]{color:var(--bg);background:var(--acc);border-color:var(--acc)}
+.audio-btn .eq{display:inline-flex;gap:2px;align-items:flex-end;height:.8em}
+.audio-btn .eq i{display:block;width:2px;height:30%;background:currentColor}
+.audio-btn[aria-pressed="true"] .eq i{animation:eq .6s steps(3) infinite alternate}
+.audio-btn[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.2s}
+.audio-btn[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.4s}
+@keyframes eq{from{height:25%}to{height:100%}}
 .counter{font:400 .74rem var(--mono);color:var(--muted);white-space:nowrap;letter-spacing:.08em}
 .counter b{color:var(--bone)}
 
@@ -267,6 +276,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
   .grid{grid-template-columns:minmax(0,1fr)}
   .grid>*{grid-column:1/-1 !important;grid-row:auto !important}
   .counter .lbl{display:none}
+  .audio-btn .txt{display:none}
   .brand{display:none}
   .tx .code,.tx .label{padding-right:0}
   .stamp.abs{position:static;margin:0 0 1rem;align-self:flex-start}
@@ -318,6 +328,9 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
       <li><a class="item" href="#cv"><span>[04]</span> CV</a></li>
       <li><a class="item" href="#contact"><span>[05]</span> CONTACT</a></li>
     </ul>
+    <button type="button" class="audio-btn" id="audioBtn" aria-pressed="false" aria-label="Background audio">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt" aria-hidden="true">AUDIO: OFF</span>
+    </button>
     <span class="counter" aria-live="off"><span class="lbl">PAGE </span><b id="pgNow">01</b> / 05</span>
   </nav>
 </header>
@@ -848,6 +861,100 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
     t+=150;
   });
   timers.push(setTimeout(finish,Math.max(t+250,2500)));
+})();
+
+/* ---- audio: an original suspense loop synthesised in the browser (no audio files) ---- */
+(function(){
+  var btn=document.getElementById('audioBtn'),txt=btn.querySelector('.txt');
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){btn.hidden=true;return}
+  var ctx=null,master=null,noise=null,timer=null,on=false,step=0,next=0;
+  var BPM=112,S16=60/BPM/4;                      // length of one 16th note
+  function hz(m){return 440*Math.pow(2,(m-69)/12)}
+  // bass ostinato in D minor, one bar of eighths, two bars per phrase
+  var BASS=[38,38,41,38, 38,36,39,38,  38,38,41,43, 44,43,41,36];
+  // offbeat stab chords (MIDI), one per 2-bar phrase, cycling over 8 bars
+  var STABS=[[62,65,69],[62,65,70],[60,63,67],[61,65,68]];
+  var HAT=[1,0,.5,0, 1,0,.5,.3, 1,0,.5,0, 1,.3,.5,.3];   // 16th-note hat accents
+
+  function build(){
+    ctx=new AC();
+    master=ctx.createGain();master.gain.value=0;
+    var comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+    master.connect(comp);comp.connect(ctx.destination);
+    var len=ctx.sampleRate*.5,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    noise=buf;
+  }
+  function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+  function kick(t){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);
+    env(g,t,.004,.9,.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+.35);
+  }
+  function hat(t,v){
+    var n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    n.buffer=noise;f.type='highpass';f.frequency.value=7000;
+    env(g,t,.002,.16*v,.045);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+.08);
+  }
+  function snare(t){
+    var n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    n.buffer=noise;f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;
+    env(g,t,.002,.35,.16);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+.22);
+  }
+  function bass(t,m){
+    var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    o.type='sawtooth';o.frequency.value=hz(m);
+    f.type='lowpass';f.Q.value=6;f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(160,t+.16);
+    env(g,t,.005,.32,.2);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.26);
+  }
+  function stab(t,notes){
+    notes.forEach(function(m){
+      var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+      o.type='square';o.frequency.value=hz(m);o.detune.value=(Math.random()-.5)*12;
+      f.type='lowpass';f.frequency.value=2200;
+      env(g,t,.008,.07,.32);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.4);
+    });
+  }
+  function schedule(){
+    while(next<ctx.currentTime+.12){
+      var s16=step%16,bar=Math.floor(step/16),t=next;
+      if(s16===0||s16===8||(s16===10&&bar%2===1))kick(t);
+      if(s16===4||s16===12)snare(t);
+      if(HAT[s16])hat(t,HAT[s16]);
+      if(s16%2===0)bass(t,BASS[(bar%2)*8+s16/2]);
+      if(bar%2===0&&(s16===3||s16===6))stab(t,STABS[(bar/2)%4]);
+      next+=S16;step=(step+1)%128;
+    }
+  }
+  function start(){
+    if(!ctx)build();
+    ctx.resume();
+    next=ctx.currentTime+.06;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value,ctx.currentTime);
+    master.gain.linearRampToValueAtTime(.55,ctx.currentTime+.8);
+    timer=setInterval(schedule,25);schedule();
+  }
+  function stop(){
+    if(!ctx)return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value,ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0,ctx.currentTime+.4);
+    clearInterval(timer);timer=null;
+    setTimeout(function(){if(!on&&ctx)ctx.suspend()},450);
+  }
+  function set(v){
+    on=v;btn.setAttribute('aria-pressed',v?'true':'false');txt.textContent='AUDIO: '+(v?'ON':'OFF');
+    v?start():stop();
+  }
+  btn.addEventListener('click',function(){set(!on)});
+  // pause when the tab is hidden, resume when it comes back
+  document.addEventListener('visibilitychange',function(){
+    if(!on)return;
+    if(document.hidden){clearInterval(timer);timer=null;ctx.suspend()}
+    else{ctx.resume().then(function(){next=ctx.currentTime+.06;if(!timer)timer=setInterval(schedule,25)})}
+  });
 })();
 </script>
 </body>
