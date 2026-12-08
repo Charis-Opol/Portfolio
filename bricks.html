@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charis Opol · Brick Edition</title>
+<meta name="description" content="Charis Opol's portfolio, built out of toy bricks. AI research engineer: safe, accountable and responsible AI, computer vision, finance.">
+<meta name="theme-color" content="#237841">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plate:#237841; --plate-d:#1b6334; --plate-l:#2f8f50;
+  --ink:#1b1b1b; --paper:#fffdf6;
+  --gap:22px;
+  --head:"Fredoka",system-ui,sans-serif;
+  --body:"Nunito",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:500 1rem/1.6 var(--body);
+  /* green baseplate with studs */
+  background:
+    radial-gradient(circle at 50% 45%,var(--plate-l) 0 6px,var(--plate-d) 6.5px 7.5px,transparent 8px) 0 0/32px 32px,
+    var(--plate)}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.02}
+p{margin:0 0 .8em}
+:focus-visible{outline:4px solid #f5cd2f;outline-offset:4px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- brick colours ---------- */
+.red   {--c:#d01712;--cd:#a10f0b;--cl:#ef3b36;--t:#fff}
+.blue  {--c:#0a5fb4;--cd:#074887;--cl:#2f7fd0;--t:#fff}
+.yellow{--c:#f5cd2f;--cd:#c9a514;--cl:#ffe169;--t:#1b1b1b}
+.green {--c:#00852b;--cd:#006420;--cl:#1fa547;--t:#fff}
+.white {--c:#fbfbf7;--cd:#cfd0c8;--cl:#ffffff;--t:#1b1b1b}
+.black {--c:#24262a;--cd:#0e0f11;--cl:#3a3d43;--t:#fff}
+.orange{--c:#f07b1d;--cd:#c25d0d;--cl:#ff9a45;--t:#1b1b1b}
+.azure {--c:#3aa6dd;--cd:#2381b2;--cl:#64c0ee;--t:#1b1b1b}
+
+/* ---------- the brick ---------- */
+.brick{position:relative;background:var(--c);color:var(--t);border-radius:6px;padding:26px 22px 22px;
+  box-shadow:inset 0 -7px 0 var(--cd),inset 0 2px 0 var(--cl),0 6px 0 rgba(0,0,0,.25);
+  transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}
+/* studs on top */
+.brick::before{content:"";position:absolute;left:12px;right:12px;top:-11px;height:12px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 7px 3px at 14px 3px,var(--cl) 0 98%,transparent 100%),
+    linear-gradient(to right,transparent 4px,var(--c) 4px 24px,transparent 24px),
+    linear-gradient(to right,transparent 4px,var(--cd) 4px 24px,transparent 24px);
+  background-size:28px 12px,28px 9px,28px 12px;
+  background-position:0 0,0 0,0 0;background-repeat:repeat-x;
+  border-radius:3px 3px 0 0}
+.brick:hover{transform:translateY(-6px)}
+.brick:hover{box-shadow:inset 0 -7px 0 var(--cd),inset 0 2px 0 var(--cl),0 14px 0 rgba(0,0,0,.18)}
+.brick .kicker{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:.5rem}
+.brick h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.5rem}
+.brick p{font-weight:600}
+.tags{list-style:none;padding:0;margin:.6rem 0 1rem;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font:800 .72rem var(--body);padding:.25rem .55rem;border-radius:4px;background:rgba(0,0,0,.18);color:inherit}
+.yellow .tags li,.white .tags li,.orange .tags li,.azure .tags li{background:rgba(0,0,0,.1)}
+.btn{display:inline-block;font:700 .95rem var(--head);text-decoration:none;padding:.55rem .9rem;border-radius:6px;
+  background:var(--paper);color:var(--ink);box-shadow:inset 0 -4px 0 #d5d2c4,0 3px 0 rgba(0,0,0,.25);margin:.15rem .3rem .15rem 0;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #d5d2c4}
+
+/* ---------- build animation: bricks drop in and snap ---------- */
+.js .brick.drop{opacity:0;transform:translateY(-120px) rotate(var(--rot,0deg))}
+.js .brick.drop.placed{animation:snap .55s cubic-bezier(.25,1.5,.45,1) both;animation-delay:var(--d,0s)}
+@keyframes snap{0%{opacity:0;transform:translateY(-120px) rotate(var(--rot,0deg))}60%{opacity:1;transform:translateY(6px) rotate(0)}80%{transform:translateY(-2px)}100%{opacity:1;transform:none}}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:#1b1b1b;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:8px;font:700 1.05rem var(--head);text-decoration:none;white-space:nowrap}
+.logo .mini{width:26px;height:18px;border-radius:3px;background:#d01712;position:relative;box-shadow:inset 0 -3px 0 #a10f0b}
+.logo .mini::before{content:"";position:absolute;top:-5px;left:3px;width:8px;height:5px;background:#d01712;border-radius:2px 2px 0 0;box-shadow:12px 0 0 #d01712}
+.bar nav{flex:1;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.bar nav a{display:block;font:700 .9rem var(--head);text-decoration:none;padding:.35rem .7rem;border-radius:5px;white-space:nowrap}
+.bar nav li:nth-child(1) a{background:#d01712}.bar nav li:nth-child(2) a{background:#0a5fb4}
+.bar nav li:nth-child(3) a{background:#f5cd2f;color:#1b1b1b}.bar nav li:nth-child(4) a{background:#00852b}
+.bar nav li:nth-child(5) a{background:#f07b1d;color:#1b1b1b}
+.bar nav a:hover{filter:brightness(1.12)}
+.count{font:700 .8rem var(--head);white-space:nowrap;background:#f5cd2f;color:#1b1b1b;padding:.3rem .6rem;border-radius:5px}
+
+/* ---------- layout ---------- */
+section{padding:56px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--gap) + 10px) var(--gap)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.title{display:inline-block;margin-bottom:34px}
+.title h2{font-size:clamp(2.2rem,6vw,4rem)}
+.title .kicker{font:800 .8rem var(--body);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.4rem}
+
+/* hero */
+.hero{padding-top:44px}
+.hero h1{font-size:clamp(3rem,10vw,7.2rem);letter-spacing:-.01em}
+.hero h1 span{display:inline-block}
+.hero .sub{font:700 clamp(1rem,1.8vw,1.25rem) var(--head);margin:.8rem 0 1rem}
+.hero .intro{font-size:clamp(1.02rem,1.5vw,1.15rem);max-width:58ch}
+.hero .intro strong{background:#1b1b1b;color:#f5cd2f;padding:0 .25em;border-radius:3px}
+.photo{padding:14px;display:flex;flex-direction:column}
+.photo .frame{flex:1;border-radius:4px;overflow:hidden;background:#fff;border:6px solid #fff;box-shadow:0 0 0 3px var(--cd);min-height:300px;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%;position:absolute;inset:0}
+.photo .cap{font:700 .9rem var(--head);text-align:center;margin-top:10px}
+.stat .big{font:700 clamp(1.6rem,3vw,2.3rem)/1 var(--head);display:block;margin-bottom:.35rem}
+.stat .small{font-weight:800;font-size:.85rem;opacity:.9}
+
+/* research */
+.rs dl{display:grid;grid-template-columns:5.5rem 1fr;gap:.35rem .9rem;margin:.4rem 0 .9rem}
+.rs dt{font:700 .85rem/1.6 var(--head);text-transform:uppercase;opacity:.85}
+.rs dd{margin:0;font-weight:600}
+.badge{position:absolute;top:14px;right:14px;font:700 .75rem var(--head);background:#fff;color:#1b1b1b;border-radius:999px;padding:.2rem .6rem;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+
+/* experience: a stacked tower */
+.tower{display:flex;flex-direction:column;gap:30px}
+.tower .brick{display:grid;grid-template-columns:11rem 1fr;gap:0 1.4rem}
+.tower .when{font:700 .95rem/1.35 var(--head)}
+.tower .when small{display:block;font:800 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:.25rem}
+.tower h3{font-size:clamp(1.2rem,2vw,1.5rem);margin-bottom:.15rem}
+.tower .org{font-weight:800;opacity:.9;margin-bottom:.4rem}
+.tower ul{margin:.2rem 0 0;padding-left:1.1rem;font-weight:600}
+.tower li{margin-bottom:.25rem}
+.offset-1{margin-left:4%}.offset-2{margin-left:8%}.offset-3{margin-left:2%}.offset-4{margin-left:6%}
+
+/* contact */
+.contact h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:.6rem}
+.contact .btn{font-size:1.05rem}
+footer{padding:40px 0 60px;color:#fff;font:700 .9rem var(--head);text-align:center}
+footer a{color:#f5cd2f}
+.rebuild{font:700 .9rem var(--head);cursor:pointer;border:0;border-radius:6px;padding:.55rem .9rem;background:#f5cd2f;color:#1b1b1b;box-shadow:inset 0 -4px 0 #c9a514,0 3px 0 rgba(0,0,0,.3);margin-top:10px}
+.rebuild:active{transform:translateY(2px)}
+.on-plate{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+
+@media (max-width:960px){
+  .s3,.s4,.s5{grid-column:span 6}
+  .s7,.s8{grid-column:span 12}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid>*{grid-column:1/-1 !important}
+  .tower .brick{grid-template-columns:1fr}
+  .tower .when{margin-bottom:.5rem}
+  [class*="offset-"]{margin-left:0}
+  .rs dl{grid-template-columns:1fr;gap:0}
+  .rs dd{margin-bottom:.5rem}
+  .logo span:last-child{display:none}
+  .badge{position:static;display:inline-block;margin-bottom:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+  .js .brick.drop{opacity:1;transform:none}
+  .brick:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mini" aria-hidden="true"></span><span>Charis Opol</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#top">Profile</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <span class="count" aria-live="off"><span id="placed">0</span> / <span id="total">0</span> bricks</span>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+<!-- ================= PROFILE ================= -->
+<section class="hero" aria-label="Profile">
+  <div class="grid">
+    <div class="brick yellow s8 drop" style="--rot:-3deg">
+      <p class="kicker">Brick edition · build 01</p>
+      <h1>Charis<br><span>Opol</span></h1>
+      <p class="sub">Safe, accountable &amp; responsible AI · Computer vision · Finance</p>
+      <p class="intro">I'm an AI Research Engineer driven by a central question: <strong>Is it safe, and does it serve the people it affects?</strong> I build AI products and conduct research grounded in human dignity, bringing together AI safety, responsible innovation, and applied machine learning. My work focuses on applying these principles to finance and economics in African markets, where the consequences of algorithmic decisions extend beyond model performance to people's livelihoods.</p>
+    </div>
+    <figure class="brick red s4 photo drop" style="--rot:4deg;margin:0">
+      <div class="frame"><img src="img/portrait.webp" width="760" height="865" alt="Portrait of Charis Opol in a white shirt, arms crossed, smiling"></div>
+      <figcaption class="cap">The builder</figcaption>
+    </figure>
+    <div class="brick blue s4 stat drop" style="--rot:-2deg"><span class="big">Kampala, UG</span><span class="small">Home base</span></div>
+    <div class="brick green s4 stat drop" style="--rot:2deg"><span class="big">First Class</span><span class="small">BSc Computer Science, UCU</span></div>
+    <div class="brick orange s4 stat drop" style="--rot:-3deg"><span class="big">AI &amp; Robotics</span><span class="small">Final year · May 2027</span></div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" aria-labelledby="h-projects">
+  <div class="brick white title drop" style="--rot:-2deg"><p class="kicker">Set 02</p><h2 id="h-projects">Projects</h2></div>
+  <div class="grid">
+    <article class="brick blue s6 drop" style="--rot:3deg">
+      <p class="kicker">Air quality</p>
+      <h3>AirQo PM2.5 Prediction</h3>
+      <p>Hourly PM2.5 forecasts for 149 AirQo sensors across Uganda, served as a model API with a public dashboard that pairs each forecast with WHO health categories.</p>
+      <ul class="tags"><li>Python</li><li>Time series</li><li>React</li><li>TypeScript</li></ul>
+      <a class="btn" href="https://github.com/Charis-Opol/airqo-pm25-dashboard" target="_blank" rel="noopener">Code</a><a class="btn" href="https://airqo-model.vercel.app/" target="_blank" rel="noopener">Live demo</a>
+    </article>
+    <article class="brick red s6 drop" style="--rot:-3deg">
+      <p class="kicker">Computer vision</p>
+      <h3>LipScribe</h3>
+      <p>Captions that stay readable when the room is too loud to hear: a system that listens and reads lips together. At −10 dB on unseen TED talks it cut word error rate by 13.8 points over sound alone.</p>
+      <ul class="tags"><li>Audio-visual fusion</li><li>WavLM</li><li>Auto-AVSR</li><li>CTC</li></ul>
+    </article>
+    <article class="brick yellow s4 drop" style="--rot:2deg">
+      <p class="kicker">Finance</p>
+      <h3>Financial Inclusion Pipeline</h3>
+      <p>Predicts bank account ownership in four East African countries, shipped as a FastAPI + ONNX service with drift monitoring.</p>
+      <a class="btn" href="https://github.com/Charis-Opol/Financial_Inclusion_in_Africa_Machine_Learning_Pipeline_Task" target="_blank" rel="noopener">Code</a>
+    </article>
+    <article class="brick green s4 drop" style="--rot:-2deg">
+      <p class="kicker">Retrieval</p>
+      <h3>Ministry Knowledge Assistant</h3>
+      <p>Offline RAG platform for regulatory documents at the Ministry of ICT, with FAISS retrieval and audit logging.</p>
+      <a class="btn" href="https://github.com/Charis-Opol/rag-chatbot-project" target="_blank" rel="noopener">Code</a>
+    </article>
+    <article class="brick azure s4 drop" style="--rot:3deg">
+      <p class="kicker">Data engineering</p>
+      <h3>Global Economic Intelligence</h3>
+      <p>World Bank, FX, crypto, weather and news data through a Bronze → Silver → Gold pipeline, with forecasts on top.</p>
+      <a class="btn" href="https://github.com/Charis-Opol/Global-Economic-Intelligence-Platform" target="_blank" rel="noopener">Code</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research" aria-labelledby="h-research">
+  <div class="brick white title drop" style="--rot:2deg"><p class="kicker">Set 03</p><h2 id="h-research">Research</h2></div>
+  <div class="grid">
+    <article class="brick black s6 rs drop" style="--rot:-2deg">
+      <span class="badge">Dissertation</span>
+      <h3>Hybrid LSTM-FNN for Credit Risk</h3>
+      <dl><dt>Problem</dt><dd>Predicting loan default in Ugandan microfinance, where borrower histories are short and irregular.</dd>
+          <dt>Method</dt><dd>An LSTM over repayment sequences fused with a feed-forward network over static features, explained with SHAP.</dd></dl>
+      <a class="btn" href="https://github.com/Charis-Opol/Hybrid_LSTM-FNN-Explainable_framework_for_credtirisk-assessment" target="_blank" rel="noopener">Code</a>
+    </article>
+    <article class="brick red s6 rs drop" style="--rot:3deg">
+      <span class="badge">Ongoing</span>
+      <h3>Rule-Constrained RL Agent</h3>
+      <dl><dt>Problem</dt><dd>Should an agent investigate, fix or escalate an unclear IT incident, without breaking the rules?</dd>
+          <dt>Method</dt><dd>A reinforcement-learning policy wrapped by an independent rule-based safety layer.</dd></dl>
+      <a class="btn" href="https://github.com/Charis-Opol/Rule-Constrained-RL-Agent-for-IT-Triage" target="_blank" rel="noopener">Code</a>
+    </article>
+    <article class="brick blue s6 rs drop" style="--rot:2deg">
+      <span class="badge">Jan 2027 rollout</span>
+      <h3>Casey: LLM Help-Desk Triage</h3>
+      <dl><dt>Problem</dt><dd>A help-desk front door across WhatsApp, email and voice that never lets a model act unchecked.</dd>
+          <dt>Method</dt><dd>LangGraph on local Ollama models, wired into Zammad, with hard rules and a human in the loop.</dd></dl>
+    </article>
+    <article class="brick green s6 rs drop" style="--rot:-3deg">
+      <span class="badge">Complete</span>
+      <h3>TabPFN &amp; Group DRO</h3>
+      <dl><dt>Problem</dt><dd>Account-ownership models that do well on average can still fail one country badly.</dd>
+          <dt>Method</dt><dd>TabPFN v2 compared with Group DRO, which optimises for the worst-performing country.</dd></dl>
+      <a class="btn" href="https://github.com/Charis-Opol/Financial_Inclusion_in_Africa_Machine_Learning_task" target="_blank" rel="noopener">Code</a>
+    </article>
+    <article class="brick azure s12 rs drop" style="--rot:-1deg">
+      <span class="badge">Final report</span>
+      <h3>LipScribe: Lip-Assisted Live Captioning</h3>
+      <dl><dt>Problem</dt><dd>Can captions stay readable when the room is too loud to hear the speaker? Built for deaf and hard-of-hearing students and workers.</dd>
+          <dt>Method</dt><dd>Audio-visual models with a per-frame gate that decides how far to trust the sound; the real-speech model fuses fine-tuned WavLM and Auto-AVSR encoders.</dd>
+          <dt>Result</dt><dd>On unseen TED talks at −10 dB, word error rate fell from 42.3% to 28.5%, a 13.8-point gain over sound alone.</dd></dl>
+    </article>
+    <article class="brick yellow s12 rs drop" style="--rot:1deg">
+      <span class="badge">Draft paper</span>
+      <h3>Hourly PM2.5 from Sparse Sensor Records</h3>
+      <dl><dt>Problem</dt><dd>How much hourly PM2.5 skill can a few days of broken low-cost sensor records support?</dd>
+          <dt>Method</dt><dd>14,600 hourly records from 149 sensors; twelve models against mean and persistence baselines, then tested on an unseen month.</dd>
+          <dt>Result</dt><dd>With three hours of history, tree models matched persistence on the hold-out and beat it by 10% on the later month.</dd></dl>
+      <a class="btn" href="https://github.com/Charis-Opol/airqo-pm25-dashboard" target="_blank" rel="noopener">Code</a><a class="btn" href="https://airqo-model.vercel.app/" target="_blank" rel="noopener">Live demo</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CV ================= -->
+<section id="cv" aria-labelledby="h-cv">
+  <div class="brick white title drop" style="--rot:-2deg"><p class="kicker">Set 04</p><h2 id="h-cv">The Tower (CV)</h2></div>
+  <div class="tower">
+    <div class="brick red drop" style="--rot:-2deg">
+      <div class="when">2026 – Present<small>Mukono</small></div>
+      <div><h3>Agent Safety Research Engineer</h3><p class="org">Directorate of ICT Services, Uganda Christian University</p>
+        <ul><li>Designed Casey's safety architecture: hard rules over the model, a risk-tiered tool allowlist and human escalation.</li><li>Built and own the Zammad integration; authored the staged rollout plan with measurable exit gates.</li></ul></div>
+    </div>
+    <div class="brick blue offset-2 drop" style="--rot:3deg">
+      <div class="when">2026 – Present<small>Mukono</small></div>
+      <div><h3>Research Team Lead, LipScribe</h3><p class="org">Department of Computing and Technology, UCU</p>
+        <ul><li>Coordinated a team of six to a working captioning system and final report.</li><li>Led training and made the results reproducible with hash-pinned models and a container.</li></ul></div>
+    </div>
+    <div class="brick yellow offset-1 drop" style="--rot:-3deg">
+      <div class="when">Oct 2026 – Present<small>Remote</small></div>
+      <div><h3>ML/AI Research Intern</h3><p class="org">AI Studio Uganda</p>
+        <ul><li>Delivered a pipeline for 23,524 respondents in 4 countries, and avoided a misleading 86% accuracy by using PR-AUC.</li><li>Shipped the most stable model as FastAPI + Docker + ONNX (&lt;1 ms inference) with drift monitoring.</li></ul></div>
+    </div>
+    <div class="brick green offset-4 drop" style="--rot:2deg">
+      <div class="when">Jun – Jul 2026<small>Kampala</small></div>
+      <div><h3>Software Project Management Intern</h3><p class="org">Ministry of ICT &amp; National Guidance</p>
+        <ul><li>Delivered four evaluated projects, including the open-source Luganda Text Normalizer &amp; Tokenizer.</li><li>Raised standards across teams with branch protection, sprint planning and requirement reviews.</li></ul></div>
+    </div>
+    <div class="brick orange offset-3 drop" style="--rot:-2deg">
+      <div class="when">Oct 2025 – Present<small>Kampala</small></div>
+      <div><h3>Research Data Analyst</h3><p class="org">Emet Research</p>
+        <ul><li>Statistical analysis turned into data-driven roadmaps and reports for organisations.</li></ul></div>
+    </div>
+    <div class="brick azure offset-1 drop" style="--rot:3deg">
+      <div class="when">Jun 2024 – Aug 2026<small>Part-time</small></div>
+      <div><h3>Director of Strategic Growth</h3><p class="org">Vine Anchored Ministries</p>
+        <ul><li>Three-year strategic plan and programmes built on the Asset-Based Community Development framework.</li></ul></div>
+    </div>
+    <div class="brick white drop" style="--rot:-1deg">
+      <div class="when">Full CV<small>3 pages</small></div>
+      <div><h3>Take the instructions home</h3><p class="org">Every brick, in order, as a PDF.</p>
+        <a class="btn" href="Charis_Opol_CV.pdf" download style="background:#1b1b1b;color:#fff;box-shadow:inset 0 -4px 0 #000,0 3px 0 rgba(0,0,0,.25)">Download CV (PDF)</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact" aria-labelledby="h-contact">
+  <div class="grid">
+    <div class="brick yellow s8 drop" style="--rot:-2deg">
+      <p class="kicker">Set 05</p>
+      <h2 id="h-contact">Let's build something</h2>
+      <p>Research, internships and collaborations.</p>
+      <a class="btn" href="mailto:charisopol@gmail.com">charisopol@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/charis-opol-a825382a4/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Charis-Opol" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <figure class="brick blue s4 photo drop" style="--rot:3deg;margin:0">
+      <div class="frame"><img src="img/field.webp" width="844" height="900" loading="lazy" alt="Charis Opol smiling outdoors on the Uganda Christian University campus"></div>
+      <figcaption class="cap">On site at UCU</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="on-plate">Prefer the classified version? <a href="index.html">Open the dossier →</a></p>
+  <button class="rebuild" type="button" id="rebuild">Knock it down &amp; rebuild</button>
+  <p class="on-plate" style="margin-top:18px;font-size:.8rem;opacity:.85">© <span id="yr">2026</span> Charis Opol · Not affiliated with any toy company.</p>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bricks=[].slice.call(document.querySelectorAll('.brick.drop'));
+  var placedEl=document.getElementById('placed');
+  document.getElementById('total').textContent=bricks.length;
+  var placed=0;
+  function place(b,delay){
+    if(b.classList.contains('placed'))return;
+    b.style.setProperty('--d',delay+'s');
+    b.classList.add('placed');
+    placed++;placedEl.textContent=placed;
+  }
+  if(reduce){bricks.forEach(function(b){place(b,0)});return}
+  var io=new IntersectionObserver(function(es){
+    var i=0;
+    es.forEach(function(e){if(e.isIntersecting){place(e.target,(i++)*0.09);io.unobserve(e.target)}});
+  },{threshold:.12});
+  bricks.forEach(function(b){io.observe(b)});
+  document.getElementById('rebuild').addEventListener('click',function(){
+    bricks.forEach(function(b){b.classList.remove('placed');io.unobserve(b)});
+    placed=0;placedEl.textContent=0;
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(function(){bricks.forEach(function(b){io.observe(b)})},700);
+  });
+})();
+</script>
+</body>
+</html>

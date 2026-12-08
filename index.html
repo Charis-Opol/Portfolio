@@ -412,7 +412,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
     <article class="tile s6 file featured alt">
       <p class="label"><span class="l-def"><b>CODENAME:</b> SILENT WORD</span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
       <h3>LipScribe</h3>
-      <p class="desc">Reading speech from silent video. A computer-vision and deep-learning lip-reading system built on Auto-AVSR at Uganda Christian University, where I lead a research team of six.</p>
+      <p class="desc">Captions that stay readable when the room is too loud to hear: a system that listens and reads lips together. At −10 dB on unseen TED talks it cut word error rate by 13.8 points over sound alone. I coordinated the team of six and led training.</p>
       <ul class="tags"><li>Computer vision</li><li>Deep learning</li><li>Auto-AVSR</li><li>Transfer learning</li></ul>
       <div class="links">
         <span class="cmd off">&gt; repo access: restricted (UCU)</span>
@@ -540,6 +540,20 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
         <a class="cmd" href="https://airqo-model.vercel.app/" target="_blank" rel="noopener">&gt; run live-demo ↗</a>
       </div>
     </article>
+
+    <article class="tile s12 file tx alt">
+      <span class="stamp abs dec thump">DECLASSIFIED</span>
+      <p class="code">TX-1129 · COMPUTER VISION</p>
+      <p class="label"><span class="l-def"><b>TRANSMISSION 06</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
+      <h3>LipScribe: Lip-Assisted Live Captioning</h3>
+      <dl>
+        <dt>Problem</dt><dd>Can a caption stay readable when the room is too loud to hear the speaker? Built for deaf and hard-of-hearing students and workers; Uganda's 2024 census counted nearly two million people with difficulty hearing.</dd>
+        <dt>Method</dt><dd>Two audio-visual models with a per-frame gate that decides how far to trust the sound. A controlled model on the GRID corpus, then a real-speech model fusing fine-tuned <span class="redact">WavLM and Auto-AVSR</span> encoders. Speaker-disjoint splits, an integrity audit, and labels checked against Whisper.</dd>
+        <dt>Result</dt><dd>On GRID at −5 dB, word error rate fell from 9.45% to 5.34%. On unseen TED talks at −10 dB it fell from 42.3% to 28.5%, a 13.8-point gain (95% interval 10.5 to 17.0). In quiet rooms the lips cost a little, and the report says so.</dd>
+        <dt>Status</dt><dd>Final technical report, Nov 2026; live web captioning demo on a GPU server. Team of six; I coordinated and led training.</dd>
+      </dl>
+      <div class="links"><span class="cmd off">&gt; repo access: restricted (UCU)</span></div>
+    </article>
   </div>
 </section>
 
@@ -562,14 +576,11 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
           <details class="body" open>
             <summary><h3>Agent Safety Research Engineer</h3><p class="org">Directorate of ICT Services · Uganda Christian University</p><span class="open-cmd" aria-hidden="true"></span></summary>
             <div class="dossier">
-              <p>Research and engineering on Casey, an AI agent that acts as the front door of the university IT help desk, bringing WhatsApp, email and voice requests into the Zammad ticketing system.</p>
               <ul>
-                <li><b>Research:</b> keeping an AI agent safe when it is uncertain. Rule-constrained reinforcement learning for ambiguity-aware IT incident triage, escalating to a human when confidence is low or the case is sensitive.</li>
-                <li>Ran a PRISMA-guided systematic literature review (Scopus, IEEE Xplore, SpringerLink, ACM) on safety-constrained decision-making in AI agents.</li>
-                <li><b>Engineering:</b> own the Zammad integration (API client, signed webhooks, triage write-back of group, priority and tags) in a LangGraph pipeline running on Ollama.</li>
-                <li><b>Design principles:</b> hard rules override the model; tools allowlisted by risk level; a 0.70 confidence floor; never asks for a password; always discloses that it is an AI; all inference stays on campus to comply with Uganda's Data Protection and Privacy Act 2019.</li>
-                <li><b>Staged rollout:</b> shadow mode (suggestions only; agents accept or correct) → assist → act, with exit gates of ≥85% category accuracy, ≥90% routed correctly and a 100% red-team pass rate.</li>
-                <li><b>Status:</b> design draft v0.1 (Dec 2026); deployment planned from January 2027.</li>
+                <li><b>Designed the safety architecture</b> for Casey, the AI front door of the university IT help desk (WhatsApp, email and voice): hard rules that override the model, a risk-tiered tool allowlist, a 0.70 confidence floor and mandatory human escalation for sensitive cases.</li>
+                <li><b>Built and own the Zammad integration</b> (API client, signed webhooks, automatic write-back of group, priority and tags) in a LangGraph pipeline on local Ollama models, keeping all inference on campus to comply with Uganda's Data Protection and Privacy Act 2019.</li>
+                <li><b>Authored the staged rollout plan</b> (shadow → assist → act) with measurable exit gates: ≥85% category accuracy, ≥90% routed correctly and a 100% red-team pass rate. Design draft v0.1 completed Dec 2026; deployment from January 2027.</li>
+                <li><b>Turned the triage problem into research</b>: my final-year project on rule-constrained reinforcement learning.</li>
               </ul>
               <ul class="tags"><li>AI safety</li><li>LangGraph</li><li>Ollama</li><li>FastAPI</li><li>Zammad</li><li>RAG</li><li>Reinforcement learning</li></ul>
             </div>
@@ -580,15 +591,12 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
           <details class="body">
             <summary><h3>Research Team Lead, LipScribe</h3><p class="org">Department of Computing and Technology · Uganda Christian University</p><span class="open-cmd" aria-hidden="true"></span></summary>
             <div class="dossier">
-              <p>Computer vision and deep learning research on speech recognition from video (lip reading), built on Auto-AVSR.</p>
               <ul>
-                <li>Lead a team of six: set the research direction and run the backlog on a Trello board, with individual check-ins followed by whole-team reviews.</li>
-                <li>Split the work by strength: model tuning, fine-tuning and transfer learning (myself and two teammates); data and training (two); publication and venue search (one).</li>
-                <li>Manage a hard constraint: one shared GPU lab machine for six people, so jobs are sequenced and batched around their dependencies.</li>
-                <li>Briefed the Head of Department in five minutes on the problem, solution, progress, remaining work and equipment needs.</li>
-                <li>Turning the project into a research report (due 20 Dec 2026), targeting the Deep Learning Indaba.</li>
+                <li><b>Coordinated a team of six</b> from idea to a working audio-visual captioning system and a final technical report (Nov 2026), which cut word error rate by <span class="redact">13.8 points</span> in heavy noise.</li>
+                <li><b>Led training:</b> built the training loop and configurations, the first visual encoder, feature extraction and mouth cropping, and trained and tested the baseline and fusion models.</li>
+                <li><b>Made the results reproducible:</b> pinned every frozen model by SHA-256 hash and built the deployment container.</li>
               </ul>
-              <ul class="tags"><li>Computer vision</li><li>Deep learning</li><li>Auto-AVSR</li><li>Transfer learning</li><li>Research leadership</li></ul>
+              <ul class="tags"><li>Computer vision</li><li>Deep learning</li><li>Audio-visual fusion</li><li>Team leadership</li></ul>
             </div>
           </details>
         </li>
@@ -597,13 +605,11 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
           <details class="body">
             <summary><h3>ML/AI Research Intern</h3><p class="org">AI Studio Uganda</p><span class="open-cmd" aria-hidden="true"></span></summary>
             <div class="dossier">
-              <p>End-to-end ML pipeline predicting bank account ownership across four countries (23,524 respondents).</p>
               <ul>
-                <li>Only 14% hold accounts, so I evaluated with PR-AUC and nested cross-validation instead of accuracy.</li>
-                <li>Compared XGBoost with a PyTorch network and shipped the most stable model (<span class="redact">0.590 PR-AUC</span>).</li>
-                <li>Reported results per country, including the weakest segment (Uganda).</li>
-                <li>Served it with FastAPI, Docker and ONNX (&lt;1 ms inference) with drift monitoring; explained it with SHAP and Captum.</li>
-                <li>Assessed deployment against Uganda's Data Protection and Privacy Act 2019.</li>
+                <li><b>Delivered an end-to-end pipeline</b> predicting bank account ownership across four countries (23,524 respondents), from raw survey data to a deployed service.</li>
+                <li><b>Prevented a misleading result:</b> with only 14% holding an account, accuracy would have scored 86% by predicting no one, so I evaluated with PR-AUC and nested cross-validation instead.</li>
+                <li><b>Shipped the most stable model</b> (<span class="redact">0.590 PR-AUC</span>) as a FastAPI + Docker + ONNX service with &lt;1 ms inference, drift monitoring, and SHAP and Captum explanations.</li>
+                <li><b>Exposed the weakest segment</b> (Uganda) through per-country reporting, and assessed deployment against Uganda's Data Protection and Privacy Act 2019.</li>
               </ul>
               <ul class="tags"><li>XGBoost</li><li>PyTorch</li><li>PR-AUC</li><li>Nested CV</li><li>FastAPI</li><li>Docker</li><li>ONNX</li><li>SHAP</li><li>Captum</li></ul>
             </div>
@@ -614,7 +620,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
           <details class="body">
             <summary><h3>Software Project Management Intern</h3><p class="org">Ministry of ICT &amp; National Guidance · Department of E-Services</p><span class="open-cmd" aria-hidden="true"></span></summary>
             <div class="dossier">
-              <p>Within three weeks, led three interns to research and pitch seven project proposals to the IT officers. From week four, project manager over four concurrent projects.</p>
+              <p><b>Led three interns to pitch seven project proposals</b> to the IT officers within three weeks, then managed four concurrent projects to delivery, all four evaluated.</p>
               <p class="sublabel">// Projects delivered</p>
               <div class="subcards">
                 <div class="subcard"><span class="n">01</span><h4>Luganda Text Normalizer &amp; Tokenizer</h4><p>Published as an open-source Python library.</p></div>
@@ -623,10 +629,9 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
                 <div class="subcard"><span class="n">04</span><h4>Offline Knowledge-Base Chatbot</h4></div>
               </div>
               <ul>
-                <li>Set up GitHub (with branch protection), Slack and Trello across all teams, and appointed a PM for each project.</li>
-                <li>Ran sprint planning and one-on-ones; trained interns in Agile, Git and clean code.</li>
-                <li>Reviewed each project against its requirements before sign-off, with weekly written and in-person reporting.</li>
-                <li>Presented all four projects on 27 July and wrote the consolidated handover report.</li>
+                <li><b>Raised engineering standards</b> across all teams: introduced GitHub branch protection, Slack and Trello, appointed a PM per project, and trained interns in Agile, Git and clean code.</li>
+                <li><b>Quality gate:</b> reviewed every project against its requirements before sign-off.</li>
+                <li><b>Presented all four projects</b> to the Department on 27 July and wrote the consolidated handover report.</li>
               </ul>
               <ul class="tags"><li>Project management</li><li>Agile</li><li>GitHub</li><li>Trello</li><li>Slack</li><li>Python</li></ul>
             </div>
@@ -638,9 +643,8 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
             <summary><h3>Director of Strategic Growth</h3><p class="org">Vine Anchored Ministries</p><span class="open-cmd" aria-hidden="true"></span></summary>
             <div class="dossier">
               <ul>
-                <li>Worked with the founders to build a three-year strategic plan and the organisation's structures from the ground up.</li>
-                <li>Designed programmes using the Asset-Based Community Development (ABCD) framework, building on what communities already have rather than what they lack.</li>
-                <li>Used data analytics to support decisions across programmes.</li>
+                <li><b>Co-built the three-year strategic plan</b> and the organisation's structures from the ground up with the founders.</li>
+                <li><b>Designed its programmes</b> on the Asset-Based Community Development (ABCD) framework, building on what communities already have, and brought data analytics into programme decisions.</li>
               </ul>
               <ul class="tags"><li>Strategy</li><li>ABCD framework</li><li>Programme design</li><li>Data analytics</li></ul>
             </div>
@@ -651,7 +655,9 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
           <details class="body">
             <summary><h3>Research Data Analyst</h3><p class="org">Emet Research</p><span class="open-cmd" aria-hidden="true"></span></summary>
             <div class="dossier">
-              <p>Statistical analysis to find critical variables and the interdependencies between them, turned into data-driven roadmaps and reports for organisations.</p>
+              <ul>
+                <li><b>Identified the critical variables</b> in client research data and the interdependencies between them, and turned the findings into data-driven roadmaps and reports that help organisations streamline operations.</li>
+              </ul>
               <ul class="tags"><li>Python</li><li>Excel</li><li>Power BI</li><li>MySQL</li><li>Statistics</li></ul>
             </div>
           </details>

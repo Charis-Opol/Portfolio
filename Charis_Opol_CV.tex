@@ -76,69 +76,65 @@ Financial planning and investment analysis.
 \section{Experience}
 
 \role{Agent Safety Research Engineer}{2026 -- Present}{Directorate of ICT Services, Uganda Christian University}{Mukono, Uganda}
-Research and engineering on \textit{Casey}, an AI agent that acts as the front door of the university IT help desk, bringing WhatsApp, email and voice requests into the Zammad ticketing system.
 \begin{itemize}
-  \item \textbf{Research:} keeping an AI agent safe when it is uncertain. Rule-constrained reinforcement learning for ambiguity-aware IT incident triage, escalating to a human when confidence is low or the case is sensitive.
-  \item \textbf{Literature review:} ran a PRISMA-guided systematic review (Scopus, IEEE Xplore, SpringerLink, ACM) on safety-constrained decision-making in AI agents.
-  \item \textbf{Engineering:} own the Zammad integration (API client, signed webhooks, triage write-back of group, priority and tags) inside a LangGraph pipeline running on local Ollama models.
-  \item \textbf{Safety design:} hard rules override the model; tools allowlisted by risk level; 0.70 confidence floor; never asks for a password; always discloses it is an AI; all inference stays on campus to comply with Uganda's Data Protection and Privacy Act 2019.
-  \item \textbf{Rollout plan:} shadow mode, then assist, then act, with exit gates of $\geq$85\% category accuracy, $\geq$90\% routed correctly and a 100\% red-team pass rate. Design draft v0.1 (Dec 2026); deployment planned from January 2027.
+  \item Designed the safety architecture for \textit{Casey}, the AI front door of the university IT help desk (WhatsApp, email and voice): hard rules that override the model, a risk-tiered tool allowlist, a 0.70 confidence floor and mandatory human escalation for sensitive cases.
+  \item Built and own the Zammad integration (API client, signed webhooks, automatic write-back of group, priority and tags) in a LangGraph pipeline on local Ollama models, keeping all inference on campus to comply with Uganda's Data Protection and Privacy Act 2019.
+  \item Authored the staged rollout plan (shadow, then assist, then act) with measurable exit gates: $\geq$85\% category accuracy, $\geq$90\% routed correctly and a 100\% red-team pass rate. Design draft v0.1 completed Dec 2026; deployment from January 2027.
+  \item Turned the triage problem into my final-year research on rule-constrained reinforcement learning (see Research).
 \end{itemize}
 
 \gap
 \role{Research Team Lead, LipScribe}{2026 -- Present}{Department of Computing and Technology, Uganda Christian University}{Mukono, Uganda}
-Computer vision and deep learning research on speech recognition from video (lip reading), built on Auto-AVSR.
 \begin{itemize}
-  \item Lead a team of six: set the research direction and run the backlog on Trello, with individual check-ins followed by whole-team reviews.
-  \item Split the work by strength: model tuning, fine-tuning and transfer learning; data and training; publication and venue search.
-  \item Share one GPU lab machine across six people by sequencing and batching jobs around dependencies.
-  \item Briefed the Head of Department on the problem, solution, progress, remaining work and equipment needs. Writing the research report (due 20 Dec 2026), targeting the Deep Learning Indaba.
+  \item Coordinated a team of six from idea to a working audio-visual captioning system and a final technical report (Nov 2026), which cut word error rate by 13.8 points in heavy noise (see Research).
+  \item Led training: built the training loop and configurations, the first visual encoder, feature extraction and mouth cropping, and trained and tested the baseline and fusion models.
+  \item Made the results reproducible: pinned every frozen model by SHA-256 hash and built the deployment container.
 \end{itemize}
 
 \gap
 \role{ML/AI Research Intern}{Oct 2026 -- Present}{AI Studio Uganda}{Kampala, Uganda (Remote)}
-End-to-end ML pipeline predicting bank account ownership across Kenya, Rwanda, Tanzania and Uganda (23,524 survey respondents), built to be defensible to a non-technical decision-maker.
 \begin{itemize}
-  \item \textbf{Honest evaluation:} with only 14\% of respondents holding an account, used PR-AUC and nested cross-validation instead of accuracy, which would have looked 86\% ``good'' while finding no account holders.
-  \item \textbf{Modelling:} compared XGBoost with a PyTorch network and two imbalance strategies; shipped the most stable model (0.590 PR-AUC). Reported results per country, including Uganda as the weakest segment.
-  \item \textbf{Deployment:} containerised FastAPI service with ONNX export (under 1 ms inference) and drift monitoring; explained predictions with SHAP and Captum, documented as associations, not causes.
-  \item \textbf{Governance:} assessed cloud, edge and on-premise deployment against Uganda's Data Protection and Privacy Act 2019, rural connectivity and cost; recommended a hybrid approach.
+  \item Delivered an end-to-end pipeline predicting bank account ownership across Kenya, Rwanda, Tanzania and Uganda (23,524 respondents), from raw survey data to a deployed service.
+  \item Prevented a misleading result: with only 14\% holding an account, accuracy would have scored 86\% by predicting no one, so I evaluated with PR-AUC and nested cross-validation instead.
+  \item Shipped the most stable of an XGBoost model and a PyTorch network (0.590 PR-AUC) as a containerised FastAPI and ONNX service with under 1\,ms inference, drift monitoring, and SHAP and Captum explanations.
+  \item Reported results per country, exposing Uganda as the weakest segment, and assessed deployment options against Uganda's Data Protection and Privacy Act 2019, recommending a hybrid approach.
 \end{itemize}
 
 \gap
 \role{Software Project Management Intern}{Jun 2026 -- Jul 2026}{Ministry of ICT and National Guidance, Department of E-Services}{Kampala, Uganda}
-Within three weeks, led three interns to research and pitch seven project proposals to the Department's IT officers. From week four, project manager over four concurrent software projects.
 \begin{itemize}
-  \item \textbf{Delivered four evaluated projects:} Luganda Text Normalizer and Tokenizer (published as an open-source Python library); Document Metadata Anonymizer; Network Latency Tracer and Outage Logger; Offline Knowledge-Base Chatbot.
-  \item \textbf{Team set-up:} GitHub (with branch protection), Slack and Trello across all teams; appointed a project manager for each project.
-  \item \textbf{Delivery:} ran sprint planning and one-on-ones; trained interns in Agile, Git and clean-code practice; reviewed each project against its requirements before sign-off.
-  \item \textbf{Reporting:} weekly written and in-person reports; presented all four projects on 27 July and wrote the consolidated handover report.
+  \item Led three interns to research and pitch seven project proposals to the Department's IT officers within three weeks; from week four, managed four concurrent projects to delivery.
+  \item Delivered four evaluated projects, including the \textbf{Luganda Text Normalizer and Tokenizer}, published as an open-source Python library, alongside a Document Metadata Anonymizer, a Network Latency Tracer and Outage Logger, and an Offline Knowledge-Base Chatbot.
+  \item Raised engineering standards across all teams: introduced GitHub branch protection, Slack and Trello, appointed a project manager per project, trained interns in Agile, Git and clean code, and reviewed every project against its requirements before sign-off.
+  \item Presented all four projects to the Department on 27 July and wrote the consolidated handover report.
 \end{itemize}
 
 \gap
 \role{Research Data Analyst}{Oct 2025 -- Present}{Emet Research}{Kampala, Uganda}
 \begin{itemize}
-  \item Statistical analysis of research data to identify critical variables and their interdependencies, turned into data-driven roadmaps and reports that help organisations streamline operations.
-  \item Tools: Python, Excel, Power BI, MySQL.
+  \item Identified the critical variables in client research data and the interdependencies between them, and turned the findings into data-driven roadmaps and reports that help organisations streamline operations (Python, Excel, Power BI, MySQL).
 \end{itemize}
 
 \gap
 \role{Director of Strategic Growth}{Jun 2024 -- Aug 2026}{Vine Anchored Ministries (part-time)}{Kampala, Uganda}
 \begin{itemize}
-  \item Worked with the founders to build a three-year strategic plan and the organisation's structures from the ground up.
-  \item Designed programmes using the Asset-Based Community Development (ABCD) framework, building on what communities already have rather than what they lack.
-  \item Applied data analytics to support decisions across programmes.
+  \item Co-built the organisation's three-year strategic plan and its structures from the ground up with the founders.
+  \item Designed its programmes on the Asset-Based Community Development (ABCD) framework, building on what communities already have rather than what they lack, and brought data analytics into programme decisions.
 \end{itemize}
 
 \gap
 \role{Strategic Operations Manager}{Nov 2024 -- Feb 2025}{NutriBased}{Kampala, Uganda}
 \begin{itemize}
-  \item Helped the CEO define the startup's strategic direction and build its organisational systems; designed finance and operations frameworks that improved coordination and accountability across teams.
+  \item Designed finance and operations frameworks that improved coordination and accountability across teams, and helped the CEO set the startup's strategic direction.
 \end{itemize}
 
 % ================= RESEARCH =================
 \section{Research}
 
+\proj{LipScribe: Lip-Assisted Speech Recognition for Live Captioning}{Computer vision, UCU}{}
+Audio-visual model that listens and reads lips together, so captions stay readable in noise for deaf and hard-of-hearing users. On GRID, gated fusion cut word error rate from 9.45\% to 5.34\% at $-$5\,dB; fusing fine-tuned WavLM and Auto-AVSR encoders cut it on unseen TED talks at $-$10\,dB from 42.3\% to 28.5\% ($-$13.8 points, 95\% interval 10.5 to 17.0), with speaker-disjoint splits and labels checked against Whisper.
+
+\sgap
 \proj{Hybrid LSTM-FNN for Credit Risk}{Undergraduate dissertation}{\link{https://github.com/Charis-Opol/Hybrid_LSTM-FNN-Explainable_framework_for_credtirisk-assessment}{GitHub}}
 Explainable framework predicting loan default in Ugandan microfinance institutions: an LSTM over repayment sequences fused with a feed-forward network over static features, benchmarked and explained with SHAP.
 
@@ -176,7 +172,7 @@ Deep Q-learning agent that teaches itself Snake from reward alone, with live tra
 % ================= SKILLS =================
 \section{Skills}
 \begin{itemize}
-  \skill{ML \& Research}{PyTorch, TensorFlow, scikit-learn, XGBoost, TabPFN, LSTM, Group DRO, reinforcement learning, computer vision, nested cross-validation, PR-AUC, explainability (SHAP, Captum), systematic reviews (PRISMA)}
+  \skill{ML \& Research}{PyTorch, TensorFlow, scikit-learn, XGBoost, TabPFN, LSTM, Group DRO, reinforcement learning, computer vision, nested cross-validation, PR-AUC, explainability (SHAP, Captum), audio-visual speech recognition (WavLM, Auto-AVSR)}
   \skill{AI Systems \& Deployment}{LangGraph, Ollama, RAG (FAISS, pgvector), FastAPI, Docker, ONNX, drift monitoring, Zammad}
   \skill{Data \& Analytics}{Python (Pandas, NumPy), SQL and MySQL, Airflow, Spark, Power BI, Excel, financial statement analysis and projections}
   \skill{Engineering \& Management}{Git and GitHub, TypeScript, JavaScript, Django, Agile and Scrum, Trello, stakeholder reporting, risk management, team leadership}
