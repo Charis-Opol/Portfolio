@@ -1,0 +1,202 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[left=0.75in,right=0.75in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage{fontspec}
+% Latin Modern is fontspec's default font
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+% ---------- colours ----------
+\definecolor{accent}{HTML}{000000}   % plain black
+
+% ---------- page ----------
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\emergencystretch=1.5em
+\raggedbottom
+\urlstyle{same}
+
+% ---------- section headings: plain bold, no rule ----------
+\titleformat{\section}{\large\bfseries\raggedright}{}{0em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+
+% ---------- entries ----------
+% \role{Title}{Dates}{Organisation}{Location}
+\newcommand{\role}[4]{%
+  \Needspace{6\baselineskip}%
+  \textbf{#1}\hfill #2\\
+  \textit{#3}\hfill\textit{#4}\par\vspace{2pt}}
+% \proj{Title}{Context}{Links}
+\newcommand{\proj}[3]{%
+  \Needspace{3\baselineskip}%
+  \textbf{#1} $|$ \textit{#2}\hfill #3\par\nopagebreak\vspace{1pt}}
+% \skill{Label}{Items}
+\newcommand{\skill}[2]{\item \textbf{#1:} #2}
+\newcommand{\gap}{\vspace{6pt}}
+\newcommand{\sgap}{\vspace{5pt}}
+\newcommand{\link}[2]{\href{#1}{\color{accent}#2}}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt,label=\textbullet}
+
+\begin{document}
+
+% ================= HEADER =================
+\begin{center}
+  {\fontsize{24}{28}\selectfont\scshape Charis Opol}\\[5pt]
+  {\color{accent}Safe, Accountable \& Responsible AI \textperiodcentered{} Computer Vision \textperiodcentered{} Finance}\\[3pt]
+  Mukono, Uganda $|$ \link{mailto:charisopol@gmail.com}{charisopol@gmail.com}\\
+  LinkedIn: \link{https://www.linkedin.com/in/charis-opol-a825382a4/}{linkedin.com/in/charis-opol-a825382a4} $|$ GitHub: \link{https://github.com/Charis-Opol}{github.com/Charis-Opol}
+\end{center}
+\vspace{-6pt}
+
+% ================= PROFILE =================
+\section{Profile}
+Final-year Computer Science student at Uganda Christian University (Artificial Intelligence and Robotics), First Class, GPA 4.98/5.00. I am an AI Research Engineer driven by a central question: \textbf{is it safe, and does it serve the people it affects?} I build AI products and conduct research grounded in human dignity, bringing together AI safety, responsible innovation and applied machine learning, with a focus on finance and economics in African markets. My work spans agent-safety research, computer vision, deployed machine-learning services and leading software teams.
+
+% ================= EDUCATION =================
+\section{Education}
+\role{BSc Computer Science (AI and Robotics)}{Expected May 2027}{Uganda Christian University (UCU)}{Mukono, Uganda}
+First Class Honours $|$ GPA 4.98/5.00 $|$ Final year\\
+\textit{Relevant courses: Machine Learning, Computer Vision and Deep Learning, AI Model Deployment and Scalability, Software Project Management, Design and Analysis of Algorithms, Database Design, Statistical Analysis}
+
+\sgap
+\role{Financial Analyst Training}{Feb 2026 -- Present}{JEPA Finance Academy}{Kampala, Uganda}
+Financial planning and investment analysis.
+
+\sgap
+\role{Uganda Advanced Certificate of Education (UACE)}{Jan 2022 -- Nov 2023}{Ntare School}{Mbarara, Uganda}
+
+% ================= EXPERIENCE =================
+\section{Experience}
+
+\role{Agent Safety Research Engineer}{2026 -- Present}{Directorate of ICT Services, Uganda Christian University}{Mukono, Uganda}
+Research and engineering on \textit{Casey}, an AI agent that acts as the front door of the university IT help desk, bringing WhatsApp, email and voice requests into the Zammad ticketing system.
+\begin{itemize}
+  \item \textbf{Research:} keeping an AI agent safe when it is uncertain. Rule-constrained reinforcement learning for ambiguity-aware IT incident triage, escalating to a human when confidence is low or the case is sensitive.
+  \item \textbf{Literature review:} ran a PRISMA-guided systematic review (Scopus, IEEE Xplore, SpringerLink, ACM) on safety-constrained decision-making in AI agents.
+  \item \textbf{Engineering:} own the Zammad integration (API client, signed webhooks, triage write-back of group, priority and tags) inside a LangGraph pipeline running on local Ollama models.
+  \item \textbf{Safety design:} hard rules override the model; tools allowlisted by risk level; 0.70 confidence floor; never asks for a password; always discloses it is an AI; all inference stays on campus to comply with Uganda's Data Protection and Privacy Act 2019.
+  \item \textbf{Rollout plan:} shadow mode, then assist, then act, with exit gates of $\geq$85\% category accuracy, $\geq$90\% routed correctly and a 100\% red-team pass rate. Design draft v0.1 (Dec 2026); deployment planned from January 2027.
+\end{itemize}
+
+\gap
+\role{Research Team Lead, LipScribe}{2026 -- Present}{Department of Computing and Technology, Uganda Christian University}{Mukono, Uganda}
+Computer vision and deep learning research on speech recognition from video (lip reading), built on Auto-AVSR.
+\begin{itemize}
+  \item Lead a team of six: set the research direction and run the backlog on Trello, with individual check-ins followed by whole-team reviews.
+  \item Split the work by strength: model tuning, fine-tuning and transfer learning; data and training; publication and venue search.
+  \item Share one GPU lab machine across six people by sequencing and batching jobs around dependencies.
+  \item Briefed the Head of Department on the problem, solution, progress, remaining work and equipment needs. Writing the research report (due 20 Dec 2026), targeting the Deep Learning Indaba.
+\end{itemize}
+
+\gap
+\role{ML/AI Research Intern}{Oct 2026 -- Present}{AI Studio Uganda}{Kampala, Uganda (Remote)}
+End-to-end ML pipeline predicting bank account ownership across Kenya, Rwanda, Tanzania and Uganda (23,524 survey respondents), built to be defensible to a non-technical decision-maker.
+\begin{itemize}
+  \item \textbf{Honest evaluation:} with only 14\% of respondents holding an account, used PR-AUC and nested cross-validation instead of accuracy, which would have looked 86\% ``good'' while finding no account holders.
+  \item \textbf{Modelling:} compared XGBoost with a PyTorch network and two imbalance strategies; shipped the most stable model (0.590 PR-AUC). Reported results per country, including Uganda as the weakest segment.
+  \item \textbf{Deployment:} containerised FastAPI service with ONNX export (under 1 ms inference) and drift monitoring; explained predictions with SHAP and Captum, documented as associations, not causes.
+  \item \textbf{Governance:} assessed cloud, edge and on-premise deployment against Uganda's Data Protection and Privacy Act 2019, rural connectivity and cost; recommended a hybrid approach.
+\end{itemize}
+
+\gap
+\role{Software Project Management Intern}{Jun 2026 -- Jul 2026}{Ministry of ICT and National Guidance, Department of E-Services}{Kampala, Uganda}
+Within three weeks, led three interns to research and pitch seven project proposals to the Department's IT officers. From week four, project manager over four concurrent software projects.
+\begin{itemize}
+  \item \textbf{Delivered four evaluated projects:} Luganda Text Normalizer and Tokenizer (published as an open-source Python library); Document Metadata Anonymizer; Network Latency Tracer and Outage Logger; Offline Knowledge-Base Chatbot.
+  \item \textbf{Team set-up:} GitHub (with branch protection), Slack and Trello across all teams; appointed a project manager for each project.
+  \item \textbf{Delivery:} ran sprint planning and one-on-ones; trained interns in Agile, Git and clean-code practice; reviewed each project against its requirements before sign-off.
+  \item \textbf{Reporting:} weekly written and in-person reports; presented all four projects on 27 July and wrote the consolidated handover report.
+\end{itemize}
+
+\gap
+\role{Research Data Analyst}{Oct 2025 -- Present}{Emet Research}{Kampala, Uganda}
+\begin{itemize}
+  \item Statistical analysis of research data to identify critical variables and their interdependencies, turned into data-driven roadmaps and reports that help organisations streamline operations.
+  \item Tools: Python, Excel, Power BI, MySQL.
+\end{itemize}
+
+\gap
+\role{Director of Strategic Growth}{Jun 2024 -- Aug 2026}{Vine Anchored Ministries (part-time)}{Kampala, Uganda}
+\begin{itemize}
+  \item Worked with the founders to build a three-year strategic plan and the organisation's structures from the ground up.
+  \item Designed programmes using the Asset-Based Community Development (ABCD) framework, building on what communities already have rather than what they lack.
+  \item Applied data analytics to support decisions across programmes.
+\end{itemize}
+
+\gap
+\role{Strategic Operations Manager}{Nov 2024 -- Feb 2025}{NutriBased}{Kampala, Uganda}
+\begin{itemize}
+  \item Helped the CEO define the startup's strategic direction and build its organisational systems; designed finance and operations frameworks that improved coordination and accountability across teams.
+\end{itemize}
+
+% ================= RESEARCH =================
+\section{Research}
+
+\proj{Hybrid LSTM-FNN for Credit Risk}{Undergraduate dissertation}{\link{https://github.com/Charis-Opol/Hybrid_LSTM-FNN-Explainable_framework_for_credtirisk-assessment}{GitHub}}
+Explainable framework predicting loan default in Ugandan microfinance institutions: an LSTM over repayment sequences fused with a feed-forward network over static features, benchmarked and explained with SHAP.
+
+\sgap
+\proj{Rule-Constrained RL Agent for IT Triage}{Final-year research project}{\link{https://github.com/Charis-Opol/Rule-Constrained-RL-Agent-for-IT-Triage}{GitHub}}
+An RL policy that decides whether to investigate, fix or escalate an unclear incident, wrapped by an independent rule-based safety layer that checks every action first. With the Directorate of ICT Services, UCU.
+
+\sgap
+\proj{TabPFN and Group DRO for Financial Inclusion}{AI Studio Uganda}{\link{https://github.com/Charis-Opol/Financial_Inclusion_in_Africa_Machine_Learning_task}{GitHub}}
+Compared TabPFN v2, a pretrained tabular foundation model, with Group DRO, which optimises for the worst-performing country rather than the mean, on account ownership in four East African countries.
+
+\sgap
+\Needspace{5\baselineskip}
+\proj{Hourly PM2.5 Prediction from Sparse Sensor Records}{Draft paper}{\link{https://github.com/Charis-Opol/airqo-pm25-dashboard}{GitHub} \textperiodcentered{} \link{https://airqo-model.vercel.app/}{Live demo}}
+14,600 hourly records from 149 AirQo and AirGradient sensors in Ugandan cities; twelve models against mean and persistence baselines under three validation designs, then tested on an unseen month. With three hours of PM2.5 history, tree models matched persistence on the hold-out (8.43 vs 8.58\,µg/m\textsuperscript{3}) and beat it by 10\% on the later month. Deployed at no cost (Vercel and Render).
+
+% ================= PROJECTS =================
+\section{Selected Projects}
+
+\proj{Financial Inclusion in Africa ML Pipeline}{XGBoost, PyTorch, FastAPI, ONNX}{\link{https://github.com/Charis-Opol/Financial_Inclusion_in_Africa_Machine_Learning_Pipeline_Task}{GitHub}}
+End-to-end pipeline predicting bank account ownership, shipped as a FastAPI and ONNX service with PSI drift monitoring.
+
+\sgap
+\proj{Ministry Knowledge Assistant}{RAG, FAISS, FastAPI, LLMs}{\link{https://github.com/Charis-Opol/rag-chatbot-project}{GitHub}}
+Offline retrieval-augmented platform for regulatory and compliance documents at the Ministry of ICT, with FAISS retrieval, versioned documents and audit logging.
+
+\sgap
+\proj{Global Economic Intelligence Platform}{Airflow, Spark, Python, React}{\link{https://github.com/Charis-Opol/Global-Economic-Intelligence-Platform}{GitHub}}
+Ingests World Bank, FX, crypto, weather and news data daily through a Bronze--Silver--Gold pipeline, with forecasting on top.
+
+\sgap
+\proj{Q-Learning Snake}{Reinforcement learning, PyTorch, Pygame}{\link{https://github.com/Charis-Opol/Q_Learning_Snake_Game}{GitHub}}
+Deep Q-learning agent that teaches itself Snake from reward alone, with live training curves.
+
+% ================= SKILLS =================
+\section{Skills}
+\begin{itemize}
+  \skill{ML \& Research}{PyTorch, TensorFlow, scikit-learn, XGBoost, TabPFN, LSTM, Group DRO, reinforcement learning, computer vision, nested cross-validation, PR-AUC, explainability (SHAP, Captum), systematic reviews (PRISMA)}
+  \skill{AI Systems \& Deployment}{LangGraph, Ollama, RAG (FAISS, pgvector), FastAPI, Docker, ONNX, drift monitoring, Zammad}
+  \skill{Data \& Analytics}{Python (Pandas, NumPy), SQL and MySQL, Airflow, Spark, Power BI, Excel, financial statement analysis and projections}
+  \skill{Engineering \& Management}{Git and GitHub, TypeScript, JavaScript, Django, Agile and Scrum, Trello, stakeholder reporting, risk management, team leadership}
+\end{itemize}
+
+% ================= ACHIEVEMENTS =================
+\section{Achievements \& Leadership}
+\begin{itemize}
+  \item \textbf{Certificate of Recognition}, Kurumbuka Leadership Solutions: outstanding leadership impact and contribution (2025).
+  \item \textbf{Certificate of Abundant Leadership}, Kurumbuka Leadership Solutions: three-month Christian leadership training programme in Kigali, Rwanda (Feb -- Apr 2024).
+  \item \textbf{Western Uganda National Innovators Challenge:} co-organised a national technology competition with the Ntare School Robotics Club and partner institutions (June 2024).
+  \item \textbf{Community training:} entrepreneurship and business management training for youth and women in rural communities through Kurumbuka Leadership Solutions.
+\end{itemize}
+
+% ================= REFEREES =================
+\Needspace{7\baselineskip}
+\section{Referees}
+\begin{itemize}
+  \item \textbf{Ian Raymond Osolo} $|$ Senior Lecturer, Uganda Christian University $|$ +256 700 825825
+  \item \textbf{Alexander Gimei} $|$ Data Scientist, AI Studio Uganda $|$ +256 777 945393
+  \item \textbf{Remmy Wehanze} $|$ Managing Partner, JEPA Capital $|$ +256 776 305572
+  \item \textbf{Sam Birondwa} $|$ Africa Director, Kurumbuka Leadership Solutions $|$ +250 788 309681
+\end{itemize}
+
+\end{document}
