@@ -785,7 +785,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
       else t.classList.add('in');
       io.unobserve(t);
     });
-  },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  },{threshold:0,rootMargin:'0px 0px -10% 0px'}); // threshold 0: tall grids on phones never reach a % of their height
   function arm(){
     started=true;
     document.querySelectorAll('.print,.tw,.file').forEach(function(el){
