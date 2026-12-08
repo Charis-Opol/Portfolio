@@ -1,5 +1,4 @@
-# Photos (originals and web copies) are kept out of version control
+# Full-size original photos stay out of the repo; small web copies in img/ are published
 *.jpg
 *.jpeg
 *.png
-img/
