@@ -172,6 +172,10 @@ section{padding-top:clamp(2.5rem,7vw,5rem)}
 .photo .figcap b{color:var(--acc)}
 .photo .tag-id{position:absolute;z-index:3;left:1rem;top:1rem;font:700 .7rem var(--mono);letter-spacing:.12em;background:var(--bg);color:var(--acc);padding:.25rem .45rem;border:1px solid var(--acc)}
 
+/* ---------- sealed redaction: no value in the page at all ---------- */
+.sealed{display:inline-block;background:#000;color:#7d8c82;border:1px solid #1e2b23;font:700 .5em/1 var(--mono);letter-spacing:.14em;padding:.45em .7em;vertical-align:middle;cursor:not-allowed}
+.edu .sealed{font-size:.68em;padding:.3em .55em}
+
 /* ---------- redaction ---------- */
 .redact{position:relative;white-space:nowrap}
 .redact::after{content:"";position:absolute;inset:-.05em -.15em;background:#000;border:1px solid #1e2b23;transform-origin:right center;transition:transform .55s cubic-bezier(.7,0,.2,1)}
@@ -380,7 +384,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
     </div>
 
     <div class="tile s4 status alt"><span class="k">// BASE</span><span class="v">Kampala, <span class="hl">UG</span></span></div>
-    <div class="tile s4 status"><span class="k">// STANDING</span><span class="v">First Class · GPA <span class="redact hold" tabindex="0" aria-label="GPA redacted; focus to reveal: 4.98">4.98</span></span></div>
+    <div class="tile s4 status"><span class="k">// STANDING</span><span class="v">First Class · GPA <span class="sealed" aria-hidden="true" title="In the full CV (PDF)">REDACTED</span><span class="sr-only">redacted; available in the full CV</span></span></div>
     <div class="tile s4 status alt"><span class="k">// INSTITUTION</span><span class="v">UCU · BSc CS (AI &amp; Robotics)</span></div>
   </div>
 </section>
@@ -671,7 +675,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
       <div class="row">
         <h3>BSc Computer Science</h3>
         <p class="org mono" style="color:var(--acc);font-size:.8rem">Uganda Christian University</p>
-        <p>AI &amp; Robotics · First Class (GPA <span class="redact hold" tabindex="0" aria-label="GPA redacted; focus to reveal: 4.98">4.98</span>) · expected May 2027</p>
+        <p>AI &amp; Robotics · First Class (GPA <span class="sealed" aria-hidden="true" title="In the full CV (PDF)">REDACTED</span><span class="sr-only">redacted; available in the full CV</span>) · expected May 2027</p>
       </div>
       <div class="row">
         <h3>Analyst Training</h3>
