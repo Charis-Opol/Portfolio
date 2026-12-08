@@ -472,10 +472,24 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
   </div>
 
   <div class="grid print">
+    <article class="tile s12 file tx alt">
+      <span class="stamp abs dec thump">DECLASSIFIED</span>
+      <p class="code">TX-1129 · COMPUTER VISION</p>
+      <p class="label"><span class="l-def"><b>TRANSMISSION 01</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
+      <h3>LipScribe: Lip-Assisted Live Captioning</h3>
+      <dl>
+        <dt>Problem</dt><dd>Can a caption stay readable when the room is too loud to hear the speaker? Built for deaf and hard-of-hearing students and workers; Uganda's 2024 census counted nearly two million people with difficulty hearing.</dd>
+        <dt>Method</dt><dd>Two audio-visual models with a per-frame gate that decides how far to trust the sound. A controlled model on the GRID corpus, then a real-speech model fusing fine-tuned <span class="redact">WavLM and Auto-AVSR</span> encoders. Speaker-disjoint splits, an integrity audit, and labels checked against Whisper.</dd>
+        <dt>Result</dt><dd>On GRID at −5 dB, word error rate fell from 9.45% to 5.34%. On unseen TED talks at −10 dB it fell from 42.3% to 28.5%, a 13.8-point gain (95% interval 10.5 to 17.0). In quiet rooms the lips cost a little, and the report says so.</dd>
+        <dt>Status</dt><dd>Final technical report, Nov 2026; live web captioning demo on a GPU server. Team of six; I coordinated and led training.</dd>
+      </dl>
+      <div class="links"><span class="cmd off">&gt; repo access: restricted (UCU)</span></div>
+    </article>
+
     <article class="tile s6 file tx">
       <span class="stamp abs dec thump">DECLASSIFIED</span>
       <p class="code">TX-0417 · CREDIT RISK</p>
-      <p class="label"><span class="l-def"><b>TRANSMISSION 01</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
+      <p class="label"><span class="l-def"><b>TRANSMISSION 02</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
       <h3>Hybrid LSTM-FNN for Credit Risk</h3>
       <dl>
         <dt>Problem</dt><dd>Predicting loan default in Ugandan microfinance institutions, where borrower histories are short, irregular and poorly served by imported scorecards.</dd>
@@ -488,7 +502,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
     <article class="tile s6 file tx alt">
       <span class="stamp abs thump">CLASSIFIED</span>
       <p class="code">TX-0522 · AGENT SAFETY</p>
-      <p class="label"><span class="l-def"><b>TRANSMISSION 02</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
+      <p class="label"><span class="l-def"><b>TRANSMISSION 03</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
       <h3>Rule-Constrained RL Agent</h3>
       <dl>
         <dt>Problem</dt><dd>When an IT incident's cause is unclear, should an agent investigate, fix or escalate, without ever taking an action the organisation's rules forbid?</dd>
@@ -501,7 +515,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
     <article class="tile s6 file tx alt">
       <span class="stamp abs thump">CLASSIFIED</span>
       <p class="code">TX-0610 · LLM TRIAGE</p>
-      <p class="label"><span class="l-def"><b>TRANSMISSION 03</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
+      <p class="label"><span class="l-def"><b>TRANSMISSION 04</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
       <h3>Casey: LLM Help-Desk Triage</h3>
       <dl>
         <dt>Problem</dt><dd>The Uganda Christian University IT help desk needs a front door across WhatsApp, email and voice that sorts routine tickets without letting a language model act unchecked.</dd>
@@ -514,7 +528,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
     <article class="tile s6 file tx">
       <span class="stamp abs dec thump">DECLASSIFIED</span>
       <p class="code">TX-0733 · FINANCIAL INCLUSION</p>
-      <p class="label"><span class="l-def"><b>TRANSMISSION 04</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
+      <p class="label"><span class="l-def"><b>TRANSMISSION 05</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
       <h3>TabPFN &amp; Group DRO for Inclusion</h3>
       <dl>
         <dt>Problem</dt><dd>Predicting who holds a bank account across Kenya, Rwanda, Tanzania and Uganda, where a model that does well on average can still fail one country badly.</dd>
@@ -527,7 +541,7 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
     <article class="tile s12 file tx">
       <span class="stamp abs thump">CLASSIFIED</span>
       <p class="code">TX-0901 · AIR QUALITY</p>
-      <p class="label"><span class="l-def"><b>TRANSMISSION 05</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
+      <p class="label"><span class="l-def"><b>TRANSMISSION 06</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
       <h3>Hourly PM2.5 from Sparse Sensor Records</h3>
       <dl>
         <dt>Problem</dt><dd>Low-cost air-quality sensors go offline and leave short, broken records. How much hourly PM2.5 prediction skill can a record of only a few days support, and does it hold in a later month?</dd>
@@ -539,20 +553,6 @@ footer{max-width:1320px;margin:0 auto;padding:1.5rem var(--pad) 2.5rem;display:f
         <a class="cmd" href="https://github.com/Charis-Opol/airqo-pm25-dashboard" target="_blank" rel="noopener">&gt; git clone dashboard ↗</a>
         <a class="cmd" href="https://airqo-model.vercel.app/" target="_blank" rel="noopener">&gt; run live-demo ↗</a>
       </div>
-    </article>
-
-    <article class="tile s12 file tx alt">
-      <span class="stamp abs dec thump">DECLASSIFIED</span>
-      <p class="code">TX-1129 · COMPUTER VISION</p>
-      <p class="label"><span class="l-def"><b>TRANSMISSION 06</b></span><span class="l-hov" aria-hidden="true">ACCESSING FILE...</span></p>
-      <h3>LipScribe: Lip-Assisted Live Captioning</h3>
-      <dl>
-        <dt>Problem</dt><dd>Can a caption stay readable when the room is too loud to hear the speaker? Built for deaf and hard-of-hearing students and workers; Uganda's 2024 census counted nearly two million people with difficulty hearing.</dd>
-        <dt>Method</dt><dd>Two audio-visual models with a per-frame gate that decides how far to trust the sound. A controlled model on the GRID corpus, then a real-speech model fusing fine-tuned <span class="redact">WavLM and Auto-AVSR</span> encoders. Speaker-disjoint splits, an integrity audit, and labels checked against Whisper.</dd>
-        <dt>Result</dt><dd>On GRID at −5 dB, word error rate fell from 9.45% to 5.34%. On unseen TED talks at −10 dB it fell from 42.3% to 28.5%, a 13.8-point gain (95% interval 10.5 to 17.0). In quiet rooms the lips cost a little, and the report says so.</dd>
-        <dt>Status</dt><dd>Final technical report, Nov 2026; live web captioning demo on a GPU server. Team of six; I coordinated and led training.</dd>
-      </dl>
-      <div class="links"><span class="cmd off">&gt; repo access: restricted (UCU)</span></div>
     </article>
   </div>
 </section>
